@@ -12,8 +12,64 @@
           <object class="AdwHeaderBar"/>
         </child>
         <property name="content">
-          <object class="GtkLabel" id="greeting">
-            <property name="label">Hello, Ubuntu!</property>
+          <object class="GtkStack" id="main_stack">
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">empty</property>
+                <property name="child">
+                  <object class="AdwStatusPage">
+                    <property name="icon-name">folder-symbolic</property>
+                    <property name="title">No folders yet</property>
+                    <property name="description">Choose folders you want Snapback to watch.</property>
+                    <property name="child">
+                      <object class="GtkButton">
+                        <property name="label">Select folders…</property>
+                        <property name="halign">center</property>
+                        <style>
+                          <class name="suggested-action"/>
+                          <class name="pill"/>
+                        </style>
+                        <signal name="clicked" handler="on_select_folders_clicked"/>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">list</property>
+                <property name="child">
+                  <object class="GtkScrolledWindow">
+                    <property name="hscrollbar-policy">never</property>
+                    <property name="child">
+                      <object class="AdwClamp">
+                        <property name="margin-top">24</property>
+                        <property name="margin-bottom">24</property>
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                        <property name="child">
+                          <object class="AdwPreferencesGroup" id="folders_group">
+                            <property name="title">Folders</property>
+                            <property name="header-suffix">
+                              <object class="GtkButton">
+                                <property name="icon-name">list-add-symbolic</property>
+                                <property name="tooltip-text">Add folder</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                                <signal name="clicked" handler="on_select_folders_clicked"/>
+                              </object>
+                            </property>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
           </object>
         </property>
       </object>
